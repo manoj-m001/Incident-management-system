@@ -1,0 +1,111 @@
+export const RANGE_METRICS = {
+  '24h': {
+    label: '24h',
+    mtta: '14m',
+    mttaBadge: '-4m faster',
+    mttaTarget: 'Target <= 15m P1',
+    sla: '95.8%',
+    slaBadge: 'On Target',
+    slaBadgeVariant: 'success',
+    slaTarget: 'Target >= 95.0%',
+    volumeSubtitle: 'Daily declared incidents across Spring Cloud prod-us-east (24h)',
+  },
+  '7d': {
+    label: '7d',
+    mtta: '18m',
+    mttaBadge: '-4m faster',
+    mttaTarget: 'Target <= 15m P1',
+    sla: '94.2%',
+    slaBadge: '1 Breached',
+    slaBadgeVariant: 'warning',
+    slaTarget: 'Target >= 95.0%',
+    volumeSubtitle: 'Daily declared incidents across Spring Cloud prod-us-east (7d)',
+  },
+  '30d': {
+    label: '30d',
+    mtta: '16m',
+    mttaBadge: '-6m faster',
+    mttaTarget: 'Target <= 15m P1',
+    sla: '96.4%',
+    slaBadge: 'Healthy',
+    slaBadgeVariant: 'success',
+    slaTarget: 'Target >= 95.0%',
+    volumeSubtitle: 'Daily declared incidents across Spring Cloud prod-us-east (30d)',
+  },
+};
+
+export const DAILY_VOLUME_SERIES = {
+  '24h': [
+    { day: '00:00', p1: 0, p2: 1, p3: 1 },
+    { day: '04:00', p1: 0, p2: 0, p3: 1 },
+    { day: '08:00', p1: 1, p2: 1, p3: 0 },
+    { day: '10:00', p1: 0, p2: 2, p3: 1 },
+    { day: '12:00', p1: 1, p2: 1, p3: 1 },
+    { day: '13:00', p1: 0, p2: 1, p3: 0 },
+    { day: '14:00', p1: 2, p2: 3, p3: 2, current: true },
+  ],
+  '7d': [
+    { day: 'Mon', p1: 1, p2: 2, p3: 2 },
+    { day: 'Tue', p1: 0, p2: 2, p3: 3 },
+    { day: 'Wed', p1: 2, p2: 3, p3: 1 },
+    { day: 'Thu', p1: 0, p2: 1, p3: 2 },
+    { day: 'Fri', p1: 1, p2: 3, p3: 2 },
+    { day: 'Sat', p1: 0, p2: 2, p3: 1 },
+    { day: 'Sun', p1: 2, p2: 3, p3: 2, current: true },
+  ],
+  '30d': [
+    { day: 'W1', p1: 3, p2: 7, p3: 9 },
+    { day: 'W2', p1: 2, p2: 6, p3: 8 },
+    { day: 'W3', p1: 4, p2: 8, p3: 7 },
+    { day: 'W4', p1: 1, p2: 5, p3: 6 },
+    { day: 'W5', p1: 3, p2: 6, p3: 5 },
+    { day: 'W6', p1: 2, p2: 4, p3: 6 },
+    { day: 'Now', p1: 2, p2: 3, p3: 2, current: true },
+  ],
+};
+
+export const SERVICE_RELIABILITY_ROWS = [
+  {
+    service: 'checkout-api',
+    incidents7d: 9,
+    mttr: '34m',
+    errorBudget: '14.2%',
+    budgetTone: 'error',
+    actuator: 'DOWN',
+    actuatorVariant: 'error',
+  },
+  {
+    service: 'order-fulfillment',
+    incidents7d: 6,
+    mttr: '28m',
+    errorBudget: '48.6%',
+    budgetTone: 'warning',
+    actuator: 'DEGRADED',
+    actuatorVariant: 'warning',
+  },
+  {
+    service: 'search-elastic',
+    incidents7d: 4,
+    mttr: '19m',
+    errorBudget: '88.0%',
+    budgetTone: 'success',
+    actuator: 'UP',
+    actuatorVariant: 'success',
+  },
+  {
+    service: 'inventory-sync',
+    incidents7d: 3,
+    mttr: '14m',
+    errorBudget: '93.5%',
+    budgetTone: 'success',
+    actuator: 'UP',
+    actuatorVariant: 'success',
+  },
+];
+
+export const RECENT_ACTIVITY_LOG = [
+  { time: '14:21', message: 'Canary rollback to v2.14.2 triggered on checkout-api' },
+  { time: '14:15', message: 'Priya Nair scaled order-events partitions to 12' },
+  { time: '13:58', message: 'Elena Rostova acknowledged INC-4816 (search-elastic)' },
+  { time: '12:00', message: 'On-call shift handed over to Marcus Chen' },
+];
